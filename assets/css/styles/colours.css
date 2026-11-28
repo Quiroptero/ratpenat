@@ -1,12 +1,49 @@
 :root {
-    --color-background: var(--base00);
-    --color-background-off: var(--base01);
-    --text-strong: var(--base0E);
-    --text-bold: var(--base0C);
-    --text-headings: var(--base09);
-    --text-faint: var(--base05);
-    --text-off: var(--base06);
-    --text: var(--base07);
-    --color-border: var(--base0F);
-    --color-link-alt: var(--base0B);
+    /* BACKGROUNDS */
+    --color-bg: var(--base00);
+    --color-bg-subtle: var(--base01);
+    --color-bg-muted: var(--base02);
+    --color-bg-darker: var(--base03);
+    --color-bg-del: var(--base08);
+    --color-bg-ins: var(--base0A);
+    --color-bg-library-th: var(--base08);
+
+    /* TEXT */
+    --color-text: var(--base07);
+    --color-text-muted: var(--base06);
+    --color-text-subtle: var(--base05);
+    --color-text-strong: var(--base0E);
+    --color-text-code: var(--base0A);
+    --color-text-quote: var(--base06);
+    --color-text-debug: var(--base0B);
+
+    /* HEADINGS */
+    --color-heading: var(--base0F);
+    --color-heading-marker: var(--base0E);
+
+    /* LINKS */
+    --color-link: var(--base0D);
+    --color-visited-link: var(--base0E);
+    --color-nextprev-link: var(--base08);
+    --color-latest-link: var(--base08);
+    --color-meta-post-link: var(--base08);
+
+    /* BORDERS */
+    --color-border: var(--base0E);
+    --color-border-subtle: var(--base02);
+    --color-border-closing-note: var(--base0C);
+    --color-border-series: var(--base0B);
+    --color-border-quote: var(--base0B);
+    --color-border-warning: var(--base08);
+    --color-border-toc: var(--base0F);
+
+    /* NAVIGATION */
+    --color-nav-svg: var(--base08);
+    --color-nav-item: var(--base08);
+
+    /* LISTS */
+    --color-list-decoration: var(--base0C);
+
+    /* WEBRING */
+    --color-webring: var(--base0A);
 }

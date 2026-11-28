@@ -1,13 +1,20 @@
+input {
+    border: none;
+    background-color: var(--color-bg-darker);
+    color: var(--color-text-subtle);
+    height: 1.5rem;
+    font-family: var(--font-monospace);
+}
 
 /* search page */
 #searchbox input {
-    background-color: var(--color-background);
+    background-color: var(--color-bg);
     font-weight: bold;
-    color: var(--text);
+    color: var(--color-text);
 }
 
 #searchbox input:focus {
-    border-color: var(--base0A);
+    border-color: var(--color-border);
     outline: none;
     box-shadow: none;
 }

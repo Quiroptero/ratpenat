@@ -1,18 +1,19 @@
 nav.nextprev {
-    display: flex;
-    justify-content: space-between;
     margin-top: 3rem;
     margin-bottom: 3rem;
-    gap: 1.5rem;
     font-size: 0.9rem;
+}
+
+nav.nextprev div {
+    margin: 0.5rem 0;
 }
 
 nav.nextprev a {
     border-bottom: none;
-    color: var(--base0D);
+    color: var(--color-nextprev-link);
 }
 
 nav.nextprev a:hover {
-    background-color: var(--base0D);
-    color: var(--color-background);
+    background-color: var(--color-nextprev-link);
+    color: var(--color-bg);
 }

@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{/* NOTE: This layout is pretty similar to the page one */}}
 {{/* Is there a way to make it DRY? */}}
-<main>
-    <h1>{{ .Title }}</h1>
+<main class="page">
+    <h1 class="page-title">{{ .Title }}</h1>
 
     {{ partial "last_mod_by_file.html" . }}
 
@@ -26,7 +26,7 @@
 
     {{ $progress := div $total (float .Params.goal) | math.Product 100 | math.Round }}
     <div class="progress-element">
-        <p class="progress-label">Progreso de lectura respecto a la meta de <strong>{{ .Params.goal }}</strong> libros: {{ $progress }}%</p>
+        <p class="progress-label">Meta: <strong>{{ .Params.goal }}</strong> libros. Progreso: {{ $progress }}%</p>
         <div class="progress-container">
             <div class="progress-bar" style="width: {{ $progress }}%;">
                     <progress class="readings" value="{{ $progress }}" max="{{ .Params.goal }}"></progress>
@@ -153,8 +153,8 @@
     <hr/>
 
     <!-- archive -->
-    <div>
-    <h1 id="archivo">Lecturas en...</h1>
+    <div class="content">
+    <h1 class="page-archive">Lecturas en...</h1>
     {{ $pages := where .Site.RegularPages "Section" "eq" "readings" }}
     {{ $pages := $pages.ByDate.Reverse }}
         {{ range $pages }}

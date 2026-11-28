@@ -1,7 +1,7 @@
 .library th {
-    background: var(--base08);
+    background: var(--color-bg-library-th);
     font-size: 0.95rem;
-    color: var(--color-background);
+    color: var(--color-bg);
     text-align: left;
     padding: 0.5rem 0.5rem;
     cursor: pointer;
@@ -16,20 +16,20 @@ tr a {
 }
 
 tr.r0 {
-    background-color: var(--text-faint);
-    color: var(--color-background);
+    background-color: var(--color-bg-darker);
+    color: var(--color-text);
 }
 
 tr.r0 a {
-    color: var(--color-background);
+    color: var(--color-text);
 }
 
 tr.r1 {
-    background-color: var(--color-background);
+    background-color: var(--color-bg);
 }
 
 tr.r1 a {
-    color: var(--text);
+    color: var(--color-text);
 }
 
 table { 

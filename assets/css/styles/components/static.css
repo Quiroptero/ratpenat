@@ -18,18 +18,19 @@ div.link-cell {
 div.static-page-card {
     margin: 0.5rem 0rem;
     padding: 0.5rem 0rem;
-    background: var(--base01);
-    text-align: center;
+    background: var(--color-bg-subtle);
+    /* text-align: center; */
 }
 
 div.static-page-title {
     font-size: 1.8rem;
-    color: var(--text-headings);
+    color: var(--color-heading);
     margin-bottom: 0.5rem;
     margin-top: 1rem;
 }
 
 div.static-page-descr {
     font-size: 0.9rem;
-    color: var(--text-faint);
+    color: var(--color-text-subtle);
+    font-style: italic;
 }

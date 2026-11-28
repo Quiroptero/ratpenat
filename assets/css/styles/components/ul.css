@@ -1,20 +1,3 @@
-/*
-ul {
-    -webkit-padding-start: 0;
-    list-style-position: inside;
-}
-
-div > ul { 
-    padding-left: 0rem;
-}
-main > ul {
-    padding-left: 0rem;
-}
-ul > li > ul {
-    padding-left: 2rem;
-}
-*/
-
 ul {
     padding-left: 0;
     list-style: none;
@@ -29,5 +12,5 @@ ul li::before {
     content: ">";
     position: absolute;
     left: 0;
-    color: var(--base0C);
+    color: var(--color-list-decoration);
 }

@@ -1,24 +1,23 @@
 {{ define "main" }}
 <main class="home">
     {{/* content from /content/_index.md */}}
-    {{ with .Content }}<div style="text-align: center;">{{ . | safeHTML }}</div>{{ end }}
+    {{ with .Content }}<div>{{ . | safeHTML }}</div>{{ end }}
 
     {{/* latest post */}}
     {{ range first 1 (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
     <div class="box box--latest">
-        <p class="latest-meta">
-        Última entrada el <strong>{{ .Date | time.Format ":date_full"}}</strong>
-        </p>
+        <p class="latest-meta">Última entrada el</p>
+        <p class="latest-meta-date"><strong>{{ .Date | time.Format ":date_full"}}</strong></p>
         <p class="latest-post">
-        <a href="{{ .RelPermalink }}">{{ partial "draft_notice.html" . }}</a>
+            <a href="{{ .RelPermalink }}">{{ partial "draft_notice.html" . }}</a>
         </p>
     </div>
     {{ end }}
 
     {{/* posts section */}}
     <div class="home-section">
-    <p>Las <strong>entradas</strong> son el principal tipo de contenido del blog.</p>
-    <h1>Más recientes</h1>
+        <p>El blog es la columna vertebral de este sitio web.</p>
+    <h1>Entradas más recientes</h1>
     <div class="post-list">
     {{ range first 5 (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) | after 1 }}
         <div class="row-label-link">
@@ -28,9 +27,9 @@
     {{ end }}
     </div>
 
-    <p>→ Ver <a href="{{ "/blog" | relLangURL }}">todas las entradas</a></p>
+    <p><a href="{{ "/blog" | relLangURL }}">→ Ver todas las entradas</a></p>
 
-    <h2>Destacadas</h2>
+    <h2>Entradas destacadas</h2>
     {{ $featured := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
     {{ $featured := $featured | intersect (where .Site.RegularPages "Params.featured" true )}}
     <div class="post-list">
@@ -43,12 +42,12 @@
     {{ end }}
     </ul>
     </div>
-    <p>→ Ver todas las <a href="{{ "/destacadas/" | relLangURL }}">entradas destacadas</a></p>
+    <p><a href="{{ "/destacadas/" | relLangURL }}">→ Ver todas las entradas destacadas</a></p>
     </div>
 
     {{/* pages section */}}
     <div class="home-section">
-    <p>Las <strong>páginas</strong> son un tipo diferente de contenido. No cambian a menudo y no están en orden cronológico.</p>
+    <p>Las páginas son (casi) inmutables y no están en orden cronológico.</p>
     {{ $pages := where .Site.Pages "Type" "!=" "blog" }}
     {{ $featured := $pages | intersect (where .Site.Pages "Params.featured" true )}}
     <div class="grid-link-label">
@@ -57,14 +56,14 @@
         <div class="label-cell">{{ .Description }}</div>
         {{ end }}
     </div>
-    <p>→ Ver <a href="{{ "/páginas" | relLangURL }}">todas las páginas</a></p>
+    <p><a href="{{ "/páginas" | relLangURL }}">→ Ver todas las páginas</a></p>
     </div>
 
     <div id="random-quote-container" class="box box--quote">
-        <span id="random-quote">
-            If you see this, that means that you don't have Javascript activated for this website.
-            Not big deal: this place is meant to have a nice random quote that changes on each refresh of the site.
-        </span>
+        <p id="random-quote-text">
+            Si tuvieras JavaScript activado aquí aparecería una cita chingona.
+        </p>
+        <p id="random-quote-author"></p>
     </div>
 </main>
 {{ end }}

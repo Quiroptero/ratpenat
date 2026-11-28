@@ -1,20 +1,20 @@
 /* see box.css */
 .box--toc {
-    --box-border: var(--base0F);
+    --box-border: var(--color-border-toc);
     --box-padding: 0.5rem 0rem;
     --box-font-size: 0.9rem;
     --box-text-align: left;
 }
 
 .box--toc a {
-    color: var(--text-headings);
+    color: var(--color-heading);
     border: none;
     text-transform: uppercase;
 }
 
 .box--toc a:hover {
-    background-color: var(--text-headings);
-    color: var(--color-background);
+    background-color: var(--color-heading);
+    color: var(--color-bg);
 }
 
 details.toc > summary {

@@ -1,5 +1,5 @@
 {{ define "main" }}
-<main>
+<main class="page">
     <div>
         <a class="feed-item" href="/index.xml" rel="self">
             <svg class="feed-item" xmlns="http://www.w3.org/2000/svg" 
@@ -23,7 +23,7 @@
     {{ range (where .Site.RegularPages "Type" "in" .Site.Params.mainSections).GroupByDate "2006" }}
         {{ $year := .Key }}
         <div>
-        <h1>{{ $year }}</h1>
+        <h2>{{ $year }}</h2>
         {{ range .Pages.GroupByDate "January" }}
             <div class="group-by-month">
             {{ range .Pages }}

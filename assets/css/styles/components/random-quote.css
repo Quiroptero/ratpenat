@@ -1,0 +1,12 @@
+#random-quote-text {
+    font-weight: 200;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--color-text-quote);
+}
+
+#random-quote-author {
+    font-weight: 200;
+    font-size: 0.9rem;
+    color: var(--color-text-quote);
+}

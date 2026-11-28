@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{/* NOTE: This layout is pretty similar to the section one */}}
 {{/* Is there a way to make it DRY? */}}
-<main>
-    <h1>Lecturas en {{ .Title }}</h1>
+<main class="page">
+    <h1 class="page-title">Lecturas en {{ .Title }}</h1>
 
     {{ partial "last_mod_by_file.html" . }}
 

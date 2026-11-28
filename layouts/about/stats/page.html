@@ -1,19 +1,9 @@
 {{ define "main" }}
-<main>
+<main class="page">
     <h1>{{ .Title }}</h1>
 
     <div class="content">
         {{ .Content | partial "anchors.html" }}
-    </div>
-
-    {{/* compute metrics of interest */}}
-
-    <div class="build-meta">
-        <span id="build-stats-time"></span>
-        ·
-        <span id="build-stats-size"></span>
-        ·
-        <span id="build-stats-date"></span>
     </div>
 
     {{ $years_active := sub (time.Now | time.Format "2006" | int) 2017 }}
@@ -129,7 +119,6 @@
         data-heatmap
         data-src="{{ $csv.RelPermalink }}"
         data-totals-src="{{ $csv_totals.RelPermalink }}"
-        data-scheme="inferno"
         data-cell-size="16">
     </div>
 

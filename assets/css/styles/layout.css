@@ -12,13 +12,18 @@
     margin-top: 0px;
 }
 
+/* STATIC PAGES */
+main.page {
+    margin-bottom: 3rem;
+}
+
 /* make the footer be always at the bottom regardless of how much space the page's content actually takes */
 main { 
     flex-grow: 1; 
 }
 
 #flex-container > footer {
-    padding: 1rem; position: relative; 
+    padding: 1rem 0; position: relative; 
 }
 
 /* menu layout */
@@ -33,20 +38,7 @@ main {
 
 /* get some extra top space on the landing page */
 main.home { 
-    margin-top: 3rem;
-}
-
-/* headings */
-h1.post-title {
-    margin-bottom: 0;
-}
-
-h1 {
-    margin-top: 3rem;
-}
-
-h2, h3, h4, h5, h6 {
-    margin-top: 1.8rem;
+    margin-top: 2rem;
 }
 
 /* metadata */

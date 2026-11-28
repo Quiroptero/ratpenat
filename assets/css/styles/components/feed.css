@@ -1,15 +1,12 @@
-svg.feed {
-    fill: var(--base08);
-}
-
+svg.feed,
 svg.feed-item {
-    fill: var(--base08);
+    fill: var(--color-nav-svg);
 }
 
 svg.feed:hover {
-    fill: var(--color-background);
-    stroke: var(--base08);
-    background-color: var(--base08);
+    fill: var(--color-bg);
+    stroke: var(--color-nav-svg);
+    background-color: var(--color-nav-svg);
 }
 
 a.feed-item {

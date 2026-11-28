@@ -1,10 +1,11 @@
 .webring {
     margin-top: 1em;
     margin-bottom: 0.5em;
+    font-weight: 600;
 }
 
 .webring * {
-    color: var(--color-link-alt) !important;
+    color: var(--color-webring) !important;
 }
 
 .webring p {
@@ -12,8 +13,8 @@
 }
 
 .webring a:hover {
-    background-color: var(--color-link-alt) !important;
-    color: var(--color-background) !important;
+    background-color: var(--color-webring) !important;
+    color: var(--color-bg) !important;
 }
 
 .webring a::after {

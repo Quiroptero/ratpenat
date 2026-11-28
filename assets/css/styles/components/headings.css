@@ -1,0 +1,71 @@
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin-top: 3rem;
+}
+
+h2, h3, h4, h5, h6 {
+    margin-top: 1.8rem;
+}
+
+h1.post-title {
+    margin-bottom: 0;
+}
+
+h1.content,
+h2.content,
+h3.content,
+h4.content,
+h5.content,
+h6.content,
+h1.rss,
+h2.rss,
+h3.rss,
+h4.rss,
+h5.rss,
+h6.rss,
+.home-section h1,
+.home-section h2,
+.home-section h3,
+.home-section h4,
+.home-section h5,
+.home-section h6,
+main.page h2,
+main.page h3,
+main.page h4,
+main.page h5,
+main.page h6 {
+    font-size: 1rem;
+}
+
+h1.post-title,
+h1.page-archive,
+main.page h1 {
+    font-size: 1.5rem;
+}
+
+h1.page-title {
+    font-size: 2rem;
+}
+
+h1.content::before { content: '# '; color: var(--color-heading-marker);}
+h2.content::before { content: '## '; color: var(--color-border);}
+h3.content::before { content: '### '; color: var(--color-border);}
+h4.content::before { content: '#### '; color: var(--color-border);}
+h5.content::before { content: '##### '; color: var(--color-border);}
+h6.content::before { content: '###### '; color: var(--color-border);}
+
+h1:hover .anchor,
+h2:hover .anchor,
+h3:hover .anchor,
+h4:hover .anchor,
+h5:hover .anchor,
+h6:hover .anchor {
+    display: inline-flex;
+    border-bottom: 0rem;
+}

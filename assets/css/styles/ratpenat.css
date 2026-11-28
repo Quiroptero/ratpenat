@@ -6,18 +6,19 @@
 @import "progress";
 
 @import "components/box";
-@import "components/header-footer";
 @import "components/debug";
-@import "components/nextprev";
-@import "components/toc";
-@import "components/ul";
-@import "components/static";
+@import "components/feed";
 @import "components/figure";
+@import "components/header-footer";
+@import "components/headings";
 @import "components/library";
+@import "components/nextprev";
+@import "components/random-quote";
 @import "components/scrollbar";
 @import "components/search";
-@import "components/input";
-@import "components/feed";
+@import "components/static";
+@import "components/toc";
+@import "components/ul";
 @import "components/webring";
 
 html {
@@ -26,9 +27,11 @@ html {
 }
 
 body {
-    background-color: var(--color-background);
-    color: var(--text);
-    max-width: 40rem;
-    margin: 20px auto 0px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    max-width: 34rem;
     padding: 0 10px;
+    font-family: var(--font-monospace);
+    font-size: 1rem;
+    font-weight: 400;
 }

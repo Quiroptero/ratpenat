@@ -1,24 +1,19 @@
 .box {
     margin: var(--box-margin, 1rem auto);
     padding: var(--box-padding, 0.5rem);
-    border-bottom: 0.125rem solid var(--box-border, var(--base0C));
-    border-top: 0.125rem solid var(--box-border, var(--base0C));
-    text-align: var(--box-text-align, center);
-    color: var(--box-text, var(--base06));
+    border-bottom: 0.125rem solid var(--color-box-border, var(--color-border));
+    border-top: 0.125rem solid var(--color-box-border, var(--color-border));
+    text-align: var(--box-text-align, left);
+    color: var(--color-box-text, var(--color-text));
     font-size: var(--box-font-size, 1rem);
 }
 
-.box--notice {
-    --box-border: var(--base0F); 
-}
-
 .box--warning {
-    --box-border: var(--base08);
+    --color-box-border: var(--color-border-warning);
 }
 
 .box--series {
-    --box-border: var(--base0E);
-    --box-text-align: left;
+    --color-box-border: var(--color-border-series);
     --box-margin: 3rem auto;
     --box-padding: 1rem 0rem;
 }
@@ -29,25 +24,27 @@
 }
 
 .box--latest {
-    --box-border: var(--base0D);
+    --color-box-border: var(--color-border);
+    --box-text-align: right;
+    --color-box-border: var(--color-border);
     margin-top: 3rem;
 }
 
 .box--quote {
-    --box-border: var(--base0B);
+    --color-box-border: var(--color-border-quote);
+    --box-padding: 0.5rem 0;
     font-size: 0.95rem;
     margin-top: 4rem;
 }
 
 .box--related {
-    --box-border: var(--color-background);
-    --box-text-align: left;
+    --color-box-border: var(--color-bg);
     --box-margin: 3rem auto;
     --box-padding: 1rem 0rem;
 }
 
 .box--closing-note {
-    --box-border: var(--base0D);
+    --color-box-border: var(--color-border-closing-note);
     --box-font-size: 0.9rem;
     --box-margin: 3rem auto;
 }

@@ -1,5 +1,5 @@
 {{ define "main" }}
-<main>
+<main class="page">
     <div>
         {{- with .OutputFormats.Get "atom" }}
         <a class="feed-item" href="{{ .Permalink }}" rel="self">
@@ -15,7 +15,7 @@
         </a>
         {{ end -}}
     </div>
-    <h1>{{ .Title }}</h1>
+    <h2>{{ .Title }}</h2>
 
     {{ with .Content }}
     <div class="content">{{ . }}</div>

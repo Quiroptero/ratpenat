@@ -1,54 +1,122 @@
 /* fonts */
 
-/*  https://commitmono.com/
-    
-    Commit Mono supports:
-    weight: from 200 to 700 in steps of 25 units
-        use font-weight
-    width: from -10% to +10% in steps of 1%
-        use font-stretch
-    italics: 0 (off) or 1 (on)
-        use font-style
-*/
 @font-face {
-    font-family: "MainMono";
-    src: url("/fonts/commitmono.woff2") format("woff2-variations");
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-200-Regular.woff2") format("woff2");
     font-style: normal;
-    font-optical-sizing: auto; /* https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide#optical_size */
     font-display: swap;
-    font-weight: 200 700;
-    font-stretch: 90% 110%;
+    font-weight: 200;
 }
+
 @font-face {
-    font-family: "MainMono";
-    src: url("/fonts/commitmono-it.woff2") format("woff2-variations");
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-200-Italic.woff2") format("woff2");
     font-style: italic;
-    font-synthesis: none; /* see: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide#italic */
     font-display: swap;
-    font-weight: 200 700;
-    font-stretch: 90% 110%;
+    font-weight: 200;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-300-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-300-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-display: swap;
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-400-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-400-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-display: swap;
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-500-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-500-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-display: swap;
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-600-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-600-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-display: swap;
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-700-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "CommitMono";
+    src: url("/fonts/CommitMono-700-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-display: swap;
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "GeistMono";
+    src: url("/fonts/GeistMono-Bold.woff2") format("woff2");
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+}
+
+:root {
+    --font-monospace: "CommitMono", monospace, monospace;
+    --font-heading: "GeistMono", monospace, monospace;
 }
 
 /* /fonts */
-
-:root {
-    --font-monospace: "MainMono", monospace, monospace;
-    --font-headings: "MainMono", monospace, monospace; /* these are the same for now */
-}
-
-body {
-    font-family: var(--font-monospace);
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.3rem;
-}
 
 /* LINKS (ANCHOR TAGS) */
 /* replace automatic decoration in anchor tags with custom border */
 a {
     text-decoration: none;
-    color: var(--text-link, var(--base0A));
-    border-bottom: var(--border-link, 0.1rem) solid var(--text-link, var(--base0A));
+    color: var(--color-link);
+    border-bottom: 0.1rem solid var(--color-link);
 }
 /* nice arrow for external links 
     hardcoding domain, I don't like it, but vars can't be used
@@ -59,30 +127,27 @@ a[href^="http"]:not([href*="quiroptero.blog"], [href*="localhost"], #my-webring 
 }
 .group-by-month a:visited,
 .post-list a:visited {
-    color: var(--base0C);
-    border-bottom: 0.125rem solid var(--base0C);
+    color: var(--color-visited-link);
+    border-bottom: 0.125rem solid var(--color-visited-link);
 }
 /* /LINKS */
 
 /* BOLD TEXT */
 strong {
-    color: var(--text-strong);
+    color: var(--color-text);
 }
 
-b {
-    color: var(--text-bold);
-}
 /* /BOLD */
 
 /* METADATA */
 div.meta { 
     font-size: 0.9rem; 
-    color: var(--text-off);
+    color: var(--color-text-subtle);
 }
 
 div.meta a {
-    --text-link: var(--color-link-alt);
-    --border-link: 0.09rem;
+    color: var(--color-meta-post-link);
+    border-bottom: 0.1rem solid var(--color-meta-post-link);
 }
 
 div.meta p {
@@ -90,50 +155,21 @@ div.meta p {
 }
 /* /METADATA */
 
-/* build stats */
-
-div.build-meta {
-    color: var(--color-link-alt);
-    text-align: center;
-    font-size: 0.8rem;
-    background: var(--color-background-off);
-}
-
 /* prevent super from affecting line height */
 sup { 
     line-height: 0; 
 }
 
-/* headings */
-h1.post-title {
-    font-size: 1.1rem;
-}
-
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-headings);
-    color: var(--text-headings);
-    font-size: 1rem;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-h1.content::before { content: '# '; color: var(--text-bold);}
-h2.content::before { content: '## '; color: var(--color-border);}
-h3.content::before { content: '### '; color: var(--color-border);}
-h4.content::before { content: '#### '; color: var(--color-border);}
-h5.content::before { content: '##### '; color: var(--color-border);}
-h6.content::before { content: '###### '; color: var(--color-border);}
-
 /* inline code block */
 code {
-    color: var(--color-link-alt);
-    /* background: var(--color-background-off); */
+    color: var(--color-text-code);
+    background: var(--color-bg-subtle);
 }
 
 /* multiline code block */
 pre {
     overflow: auto;
-    background: var(--base02);
+    background: var(--color-bg-muted);
     font-size: 0.85rem;
     padding-top: 1rem;
     padding-left: 0.5rem;
@@ -144,54 +180,48 @@ pre {
 /* separators */
 hr {
   margin: 25px 30% 25px;
-  border-color: var(--text);
+  border-color: var(--color-text);
   border-width: 1px;
-}
-
-/* display anchor # on hover */
-h1:hover .anchor,
-h2:hover .anchor,
-h3:hover .anchor,
-h4:hover .anchor,
-h5:hover .anchor,
-h6:hover .anchor {
-    display: inline-flex;
-    border-bottom: 0rem;
 }
 
 /* footnotes */
 div.footnotes {
     font-size: 0.8rem;
-    color: var(--text-faint);
-}
-
-/* stats */
-pre.stats {
-    font-size: 0.8rem;
-    line-height: 0.8rem;
-    text-align: center;
+    color: var(--color-text-subtle);
 }
 
 /* latest post */
 p.latest-meta {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+p.latest-meta-date {
     font-size: 1.2rem;
+    margin-top: 0.5rem;
 }
 p.latest-post {
     font-size: 2rem;
+    font-weight: 700;
     line-height: 2.8rem;
+    font-family: "GeistMono";
+}
+
+p.latest-post a {
+    color: var(--color-latest-link);
+    border-bottom: 0.2rem solid var(--color-latest-link);
 }
 
 /* delete and insert */
 del, ins {
-    color: var(--base00);
+    color: var(--color-bg);
 }
 
 del {
-    background-color: var(--base0E);
+    background-color: var(--color-bg-del);
 }
 
 ins {
-    background-color: var(--base0B);
+    background-color: var(--color-bg-ins);
 }
 
 /* links in posts lists */

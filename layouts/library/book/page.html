@@ -1,6 +1,5 @@
 {{ define "main" }}
-<main>
-
+<main class="page">
     {{/* read the library data file and filter this one book */}}
     {{ $opts := dict "targetType" "map" }}
     {{ $data := transform.Unmarshal $opts (.Parent.Resources.Get .Parent.Params.data_file) }}
@@ -24,14 +23,14 @@
     </p>
     </div>
 
-    <div style="text-align: center; margin-top: 2rem; margin-bottom: 2rem;">
-        <h1 style="font-size: 1.5rem;">{{ $book.Title }}</h1>
+    <div>
+        <h1>{{ $book.Title }}</h1>
         {{ with $book.Subtitle }}<h2 style="font-size: 1rem;">– {{ . }} –</h2>{{ end }}
         {{ with $book.Original_Title }}<h3 style="font-size: 1rem; font-style: italic;">{{ . }}</h3>{{ end }}
     </div>
     
     {{/* the following is really ugly, need to make it better in the future */}}
-    <div style="text-align: center;">
+    <div>
     <p>
         {{ T "book-details-lang" }}<strong>{{- T $book.Language -}}</strong>
         {{- T "book-details-bind" -}}<strong>{{ T $book.Binding }}</strong>
@@ -55,20 +54,20 @@
         <figure class="with-border">
         <img
             alt="{{ $alt }}"
-            src="{{ ($img.Fit "400x400 webp").RelPermalink }}"
+            src="{{ ($img.Resize "300x webp").RelPermalink }}"
         >
         </figure>
     </div>
     
     {{/* author */}}
-    <div style="text-align: center;">
+    <div>
         <h1>{{ T "author" (split $book.Author ";" | len) }}</h1>
         <p>{{ $book.Author }}</p>
     </div>
 
     {{/* translator */}}
     {{ if $book.Translator }}
-        <div style="text-align: center;">
+        <div>
             <h1>{{ T "book-details-translation"}}</h1>
             <p>{{ $book.Translator }}</p>
         </div>
@@ -82,7 +81,7 @@
     {{ $more_details = delimit $more_details ", " " y "}}
     {{ if $more_details }}
         {{ $more_details = add (T "this-book") $more_details "." }}
-        <div style="text-align: center;">
+        <div>
             <h1>Datos extras</h1>
             <p>{{ $more_details }}</p>
         </div>
