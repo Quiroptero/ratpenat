@@ -1,0 +1,13 @@
+{{- $album := .Get "album" -}}
+{{- $album = printf "album=%s" $album -}}
+{{- $track := .Get "track" -}}
+{{- $track = printf "track=%s" $track -}}
+{{- $url := "https://bandcamp.com/EmbeddedPlayer" -}}
+{{- $params := "size=large/bgcol=333333/linkcol=e32c14/tracklist=false/artwork=small/transparent=true" -}}
+{{- $src := delimit (slice $url $album $track $params) "/" -}}
+
+<iframe
+    style="border: 0; width: 100%; height: 120px;"
+    src="{{ $src }}"
+    seamless>
+</iframe>
