@@ -142,3 +142,7 @@ div.group-by-month {
 pre {
     overflow: auto;
 }
+
+div.bandcamp {
+    margin: 2.5rem 0 1rem 0;
+}
