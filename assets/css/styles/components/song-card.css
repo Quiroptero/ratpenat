@@ -1,0 +1,41 @@
+.song-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--color-text-muted);
+  height: 120px;
+}
+
+.song-card img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.song-info {
+  display: block;
+  height: 120px;
+}
+
+.song-info span {
+  font-family: sans-serif;
+  font-size: 0.85rem;
+}
+
+.song-info-track {
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.song-info-track span { color: var(--color-text-red); }
+
+.song-info-artist span,
+.song-info-album span {
+  color: var(--color-bg-darker);
+}
+.song-info-track span,
+.song-info-artist span {
+  font-weight: bold;
+}
+
+.song-info-album { padding: 0rem 1rem; }
+.song-info-artist { padding: 0.5rem 1rem 0.2rem 1rem; }

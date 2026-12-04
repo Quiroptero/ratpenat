@@ -16,6 +16,7 @@
     --color-text-code: var(--base0A);
     --color-text-quote: var(--base06);
     --color-text-debug: var(--base0B);
+    --color-text-red: #e32c14;
 
     /* HEADINGS */
     --color-heading: var(--base0F);

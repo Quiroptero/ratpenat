@@ -1,0 +1,28 @@
+{{- $artist := .Get "artist" -}}
+{{- $album := .Get "album" -}}
+{{- $track := .Get "track" -}}
+{{- $cover := .Get "cover" -}}
+{{- $alt := printf "Imagen de cubierta del álbum %s, de %s" $album $artist -}}
+
+<div class="song-card">
+  {{- partial "img.html" (dict
+      "Page" .Page
+      "src" $cover
+      "alt" $alt
+      "caption" ""
+      "resize" "120"
+      "class" ""
+  ) -}}
+
+  <div class="song-info">
+    <div class="song-info-track">
+      <span>{{ $track }}</span>
+    </div>
+    <div class="song-info-artist">
+      <span>{{ $artist }}</span>
+    </div>
+    <div class="song-info-album">
+      <span>{{ $album }}</span>
+    </div>
+  </div>
+</div>
