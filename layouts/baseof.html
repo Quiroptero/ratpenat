@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Locale }}">
+<html lang="{{ site.Language.Locale }}">
 <head>
     {{/* GNU Terry Pratchett */}}
     <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
@@ -9,18 +9,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     {{ "<!--page metadata-->" | safeHTML }}
-    <title>{{ with .Title }}{{ . }} &ndash; {{end}}{{ .Site.Title }}</title>
+    <title>{{ with .Title }}{{ . }} &ndash; {{end}}{{ site.Title }}</title>
     {{ with .Page.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
     {{ with .Page.Params.keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
-    {{ with .Site.Params.author.name }}<meta name="author" content="{{ . }}">{{ end }}
+    {{ with site.Params.author.name }}<meta name="author" content="{{ . }}">{{ end }}
 
     {{/* feeds */}}
     {{ "<!--feed (atom)-->" | safeHTML }}
     {{ with .OutputFormats.Get "atom" -}}
-        {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .RelPermalink $.Site.Title | safeHTML }}
+        {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .RelPermalink site.Title | safeHTML }}
     {{- end }}
     {{/* this is the main feed */}}
-    {{ if not .IsHome }}<link rel="alternate" href="/index.xml" title="{{ .Site.Title }}"/>{{ end }}
+    {{ if not .IsHome }}<link rel="alternate" href="/index.xml" title="{{ site.Title }}"/>{{ end }}
 
     {{ "<!--custom font-->" | safeHTML }}
     <link rel="preload" href="/fonts/CommitMono-400-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -37,13 +37,13 @@
     */}}
     {{ "<!--CSS styles-->" | safeHTML }}
     {{ $palette := "" }}
-    {{ $available := .Site.Params.palettes.available }}
-    {{ if (eq .Site.Params.palettes.current "random") }}
+    {{ $available := site.Params.palettes.available }}
+    {{ if (eq site.Params.palettes.current "random") }}
         {{ range ($available | shuffle | first 1) }}
             {{ $palette = . }}
         {{ end }}
     {{ else }}
-        {{ $palette = (.Site.Params.palettes.current | default "darktooth") }}
+        {{ $palette = (site.Params.palettes.current | default "darktooth") }}
     {{ end }}
     {{/* set the palette name for later use */}}
     {{ .Store.Set "palette" $palette }}
@@ -124,7 +124,7 @@
 
     {{/* christmas time! */}}
     {{/* see: https://github.com/Canop/snow/ */}}
-    {{ if .Site.Params.snow.active }}
+    {{ if site.Params.snow.active }}
         {{ "<!--christmas time!! -->" | safeHTML }}
         {{ $script := "js/snow.js" | resources.Get }}
         {{ if hugo.IsProduction }}
@@ -162,15 +162,18 @@
     {{ partial "footer" . }}
 
     {{/* snow for christmas */}}
-    {{ if .Site.Params.snow.active }}
+    {{ if site.Params.snow.active }}
         <script>
             snow.start({
-                maxRadius: {{ .Site.Params.snow.maxRadius }},
-                flakeCount: {{ .Site.Params.snow.flakeCount }},
-                stickingRatio: {{ .Site.Params.snow.stickingRatio }},
-                wind: {{ .Site.Params.snow.wind }}
+                maxRadius: {{ site.Params.snow.maxRadius }},
+                flakeCount: {{ site.Params.snow.flakeCount }},
+                stickingRatio: {{ site.Params.snow.stickingRatio }},
+                wind: {{ site.Params.snow.wind }}
             });
         </script>
+    {{ end }}
+    {{ with site.Params.extra_scripts }}
+        {{ partial "custom.html" }}
     {{ end }}
 </body>
 </html>
