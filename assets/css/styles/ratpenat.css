@@ -1,26 +1,5 @@
 /* file structure based on https://github.com/joeroe/risotto/ */
-
-@import "colours";
-@import "typography";
-@import "layout";
-@import "progress";
-
-@import "components/box";
-@import "components/debug";
-@import "components/feed";
-@import "components/figure";
-@import "components/header-footer";
-@import "components/headings";
-@import "components/library";
-@import "components/nextprev";
-@import "components/random-quote";
-@import "components/scrollbar";
-@import "components/search";
-@import "components/static";
-@import "components/toc";
-@import "components/ul";
-@import "components/webring";
-@import "components/song-card";
+/* see: https://github.com/joeroe/risotto/commit/a72e240c96710c55e87b0acc49fb899841fd070e */
 
 html {
     overflow-y: scroll;

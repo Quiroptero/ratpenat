@@ -10,8 +10,8 @@
 
     {{ "<!--page metadata-->" | safeHTML }}
     <title>{{ with .Title }}{{ . }} &ndash; {{end}}{{ site.Title }}</title>
-    {{ with .Page.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
-    {{ with .Page.Params.keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+    {{ with .Page.Description }}<meta name="description" content="{{ . }}">{{ end }}
+    {{ with .Page.Keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
     {{ with site.Params.author.name }}<meta name="author" content="{{ . }}">{{ end }}
 
     {{/* feeds */}}
@@ -50,8 +50,16 @@
     {{/* to get a better understanding of the following line see: https://gohugo.io/functions/resources/executeastemplate/ */}}
     {{ $palette = resources.ExecuteAsTemplate (printf "css/palettes/%s.css" "palette") $ (resources.Get "css/palettes/template.css") }}
     {{/* see: https://discourse.gohugo.io/t/import-in-css-files-fail-to-load/41895/2 */}}
-    {{ $styles := resources.Get "css/styles/ratpenat.css" }}
-    {{ $css := $styles | toCSS }}
+
+    {{ $css := slice
+      (resources.Get "css/styles/colours.css")
+      (resources.Get "css/styles/layout.css")
+      (resources.Get "css/styles/progress.css")
+      (resources.Get "css/styles/ratpenat.css")
+      (resources.Get "css/styles/typography.css")
+      | append (resources.Match "css/styles/components/**")
+      | resources.Concat "bundle.css" }}
+
     {{ if hugo.IsProduction }}
         {{ $css = $css | minify | fingerprint }}
         {{ $palette = $palette | minify | fingerprint }}
@@ -65,6 +73,9 @@
         <link rel="stylesheet" href="{{ $palette.RelPermalink }}">
     {{ end }}
     {{/* /theme */}}
+
+    {{/* favicon */}}
+    <link rel="shortcut icon" href="/favicon.svg" type="image/svg">
 
     {{/* scripts */}}
 
