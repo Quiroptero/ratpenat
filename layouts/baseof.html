@@ -172,8 +172,10 @@
             });
         </script>
     {{ end }}
+    {{ if hugo.IsProduction }}
     {{ with site.Params.extra_scripts }}
         {{ partial "custom.html" }}
+    {{ end }}
     {{ end }}
 </body>
 </html>
