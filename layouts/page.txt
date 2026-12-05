@@ -1,0 +1,28 @@
+{{ .Title }}
+{{ strings.Repeat (len .Title) "=" }}
+{{ printf "  Fecha: %s" (.Date | time.Format "2006-01-02") }}
+{{ with .Params.categorías }}{{ printf "  Categoría: %s" (delimit . ", ") }}{{ end }}
+{{ with .Params.etiquetas }}{{ printf "  Etiquetas: %s" (delimit . ", ") }}{{ end }}
+
+{{ $content := .Content | transform.HTMLToMarkdown | strings.ReplaceRE `\\\[` `[` -}}
+{{- $content = $content | strings.ReplaceRE `\s*\[↩︎\]\(#h[[:alnum:]]+fnref:[0-9]+\)` "" -}}
+{{- $content = $content | strings.ReplaceRE `\[([0-9]+)\]\(#[[:alnum:]]+fn:[0-9]+\)` `[$1]` -}}
+{{- $content = delimit (findRE "[^\\n]{1,76}[ \\n]+" $content ) "|BREAK|" -}}
+{{- $content = replaceRE `\n\|BREAK\|` "\n" $content -}}
+{{- $content = replaceRE `\|BREAK\|` "\n" $content -}}
+{{- $content = $content | strings.ReplaceRE `(?s)\n\* \* \*\s*((?:\d+\..*(?:\n|$))+)$` "\n\nNotas al pie\n============\n\n$1" -}}
+{{- $content = $content | replaceRE `!\[[^\]]*\]\([^)]*\)` `[Imagen disponible en la versión web]` -}}
+{{- $content -}}
+
+{{- with .Store.Get "links" -}}
+{{ printf "\n\nLinks en esta página:" }}
+{{ strings.Repeat (len "Links en esta página") "=" }}
+{{ printf "\n"}}
+
+{{- range $label, $url := . -}}
+{{ printf "%s: %s\n" $label $url }}
+{{- end -}}
+{{- end -}}
+
+{{ printf "\n==========\n"}}
+{{ printf "Enlace permanente a esta página: %s" .Permalink }}
