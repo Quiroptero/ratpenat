@@ -5,7 +5,7 @@
 {{- $authorEmail := site.Params.author.email }}
 {{- $authorName := site.Params.author.name }}
 {{- $pages := (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
-{{- $pages = (where $pages .Draft false) }}
+{{- $pages = (where $pages "Draft" false) }}
 {{- $limit := .Site.Config.Services.RSS.Limit }}
 {{- $pages = $pages | first $limit }}
 
