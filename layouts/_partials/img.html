@@ -5,6 +5,7 @@
 {{- $page := .Page -}}
 {{- $src := .src -}}
 {{- $alt := .alt -}}
+{{- $title := .title -}}
 {{- $caption := default "" (.caption) -}}
 {{- $resize := default false (.resize) -}}
 {{- $width := "" -}}
@@ -50,7 +51,7 @@
 	    		<img
                     src="{{ $actualImg.RelPermalink }}" 
                     alt="{{ $alt }}" 
-                    title="{{ $alt }}" 
+                    title="{{ $title }}"
                     loading="lazy"
                     {{- if $resize -}} style="max-width: {{ $width }}px"{{- end -}}
                 />
