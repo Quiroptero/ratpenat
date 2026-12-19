@@ -164,6 +164,7 @@ sup {
 code {
     color: var(--color-text-code);
     background: var(--color-bg-subtle);
+    white-space: nowrap;
 }
 
 /* multiline code block */
