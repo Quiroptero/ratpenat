@@ -1,50 +1,32 @@
-.library th {
-    background: var(--color-bg-library-th);
-    font-size: 0.95rem;
-    color: var(--color-bg);
-    text-align: left;
-    padding: 0.5rem 0.5rem;
-    cursor: pointer;
-}
+/* tr — a table row */
+/* th — a header cell */
+/* td — a standard data cell */
 
-tr {
-    font-size: 0.85rem;
-}
-tr a {
-    text-decoration: underline;
-    border: none;
-}
-
-tr.r0 {
-    background-color: var(--color-bg-darker);
-    color: var(--color-text);
-}
-
-tr.r0 a {
-    color: var(--color-text);
-}
-
-tr.r1 {
-    background-color: var(--color-bg);
-}
-
-tr.r1 a {
-    color: var(--color-text);
-}
-
-table { 
+table.library { 
     border-collapse: collapse; 
     border-color: transparent; 
 }
 
-table, 
-th, 
-td { 
-    border: none; 
+.library tr {
+    font-size: 0.85rem;
 }
 
-td.field {
-    padding: 0.5rem 0.5rem;
+.library tr:nth-child(odd) {
+    background-color: var(--color-bg-darker);
+    color: var(--color-text);
+}
+
+.library th {
+    background: var(--color-bg-library-th);
+    color: var(--color-bg);
+    font-size: 0.95rem;
+    text-align: left;
+    padding: 0.5rem 0;
+    cursor: pointer;
+}
+
+.library td { 
+    padding: 0.5rem 0;
 }
 
 div.book-title-pic {

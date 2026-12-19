@@ -133,20 +133,12 @@
 
     <hr/>
 
-    {{/* 
-        we want to style the rows of the table in a way that the last row
-        is always of class r0, for that is the class that contrasts against the
-        background of the page
-        to achieve this we check whether the total books number is even or odd
-    */}}
-    {{ $odd_or_even_aux := mod $total_books 2 }}
-
     {{/* display the library as a table */}}
     <div style="overflow-x: auto;">
-    <table class="sortable">
+    <table class="sortable library">
         {{/* headers */}}
         <thead>
-            <tr class="library">
+            <tr>
             <th></th>
             <th width="40%">{{ T "Title" }}</th>
             <th width="30%">{{ T "Authors" }}</th>
@@ -167,11 +159,10 @@
             {{ else }}
                 {{ $img = resources.Get "images/no-book-cover.jpg" }}
             {{ end }}
-            {{/* alternate between classes r1 and r0 for styling purposes */}}
-            <tr{{ if eq (mod $index 2) $odd_or_even_aux }} class="r1"{{ else }} class="r0"{{ end }}>
-                <td class="field">{{ if eq $book.Read "true" }}✅{{ end }}</td>
+            <tr>
+                <td>{{ if eq $book.Read "true" }}✅{{ end }}</td>
                 {{/* title: include a link to details page */}}
-                <td class="field">
+                <td>
                     <div class="book-title-pic">
                         <img src="{{ ($img.Fit "webp 25x25").RelPermalink }}">
                         <strong>
@@ -180,9 +171,9 @@
                         </strong>
                     </div>
                 </td>
-                <td class="field">{{ $book.Author }}</td>
-                <td class="field">{{ T $book.Binding }}</td>
-                <td class="field">{{ T $book.Language }}</td>
+                <td>{{ $book.Author }}</td>
+                <td>{{ T $book.Binding }}</td>
+                <td>{{ T $book.Language }}</td>
             </tr>
             {{ end }}
         </tbody>
