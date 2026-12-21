@@ -117,6 +117,7 @@ a {
     text-decoration: none;
     color: var(--color-link);
     border-bottom: 0.1rem solid var(--color-link);
+    white-space: nowrap;
 }
 /* nice arrow for external links 
     hardcoding domain, I don't like it, but vars can't be used
